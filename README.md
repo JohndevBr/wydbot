@@ -1,8 +1,10 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="src/renderer/assets/wydbot-logo-white.svg">
-  <source media="(prefers-color-scheme: light)" srcset="src/renderer/assets/wydbot-logo.svg">
-  <img alt="WYDBot" src="src/renderer/assets/wydbot-logo.svg" width="305">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="src/renderer/assets/wydbot-logo-white.svg">
+    <source media="(prefers-color-scheme: light)" srcset="src/renderer/assets/wydbot-logo.svg">
+    <img alt="WYDBot" src="src/renderer/assets/wydbot-logo.svg" width="305">
+  </picture>
+</p>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![CI](https://github.com/wydbot/wydbot/actions/workflows/ci.yml/badge.svg)](https://github.com/wydbot/wydbot/actions/workflows/ci.yml)
