@@ -6,6 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![CI](https://github.com/wydbot/wydbot/actions/workflows/ci.yml/badge.svg)](https://github.com/wydbot/wydbot/actions/workflows/ci.yml)
+[![Discord](https://img.shields.io/badge/Discord-community-5865F2?logo=discord&logoColor=white)](https://discord.gg/mNkzGTzhV5)
 [![Electron](https://img.shields.io/badge/Electron-42-blue)](https://www.electronjs.org/)
 [![Node](https://img.shields.io/badge/Node-%E2%89%A520-brightgreen)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue)](https://www.typescriptlang.org/)
