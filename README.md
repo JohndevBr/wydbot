@@ -16,8 +16,7 @@
 Electron. It speaks the game's binary TCP protocol, renders the world, and ships
 a JavaScript macro/scripting layer so players can automate their own gameplay.
 
-**🌐 [wydbot.com](https://wydbot.com)** — site oficial com a documentação
-completa da Script API (pt-BR).
+**🌐 [wydbot.com](https://wydbot.com)** — landing page oficial do projeto.
 
 > **Disclaimer:** WYD2 — including all game content, assets, and trademarks — is the
 > property of **JoyImpact** and **RaidHut**. WYDBot is an independent, unofficial
@@ -36,7 +35,7 @@ completa da Script API (pt-BR).
 - **Macro system** — step-based macros plus ambient modules (auto-potion, auto-heal, loot, combat) with a visual editor.
 - **Script API** — write JavaScript macros against a typed `ctx` API (`ctx.player`, `ctx.monsters`, `ctx.npcs`, `ctx.macro`, …) executed in a sandboxed QuickJS runtime.
 - **Game asset pipeline** — parsers for `ItemList.bin`, `SkillData.bin`, `MountData.bin`, `AttributeMap.dat`, `.wyt` atlases, and more, with derived caches for icons and maps.
-- **Documentation site** — [wydbot.com](https://wydbot.com), a VitePress site (`docs-site/`) with the full Script API reference for macro authors (pt-BR).
+- **Documentation site** — a VitePress site (`docs-site/`) with the full Script API reference for macro authors (pt-BR).
 
 ## Supported platforms
 
@@ -128,9 +127,8 @@ tools/             # Build tooling, Vite plugins, codegen
 
 ## Documentation
 
-The user-facing Script API docs (for macro authors, in pt-BR) live at
-**[wydbot.com](https://wydbot.com)** — source in [`docs-site/`](./docs-site).
-Serve them locally with:
+The user-facing Script API docs (for macro authors, in pt-BR) live in
+[`docs-site/`](./docs-site). Serve them locally with:
 
 ```bash
 npm run docs:dev
