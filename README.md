@@ -4,8 +4,6 @@
   <img alt="WYDBot" src="src/renderer/assets/wydbot-logo.svg" width="305">
 </picture>
 
-# WYDBot
-
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![CI](https://github.com/wydbot/wydbot/actions/workflows/ci.yml/badge.svg)](https://github.com/wydbot/wydbot/actions/workflows/ci.yml)
 [![Electron](https://img.shields.io/badge/Electron-42-blue)](https://www.electronjs.org/)
