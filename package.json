@@ -1,6 +1,6 @@
 {
   "name": "wydbot",
-  "version": "0.40.1",
+  "version": "0.41.0",
   "description": "WYDBot — desktop client for WYD2 with macro automation",
   "type": "module",
   "main": "./out/main/index.cjs",
