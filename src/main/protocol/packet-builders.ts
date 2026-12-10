@@ -251,7 +251,7 @@ export const buildMovePacket = (
  * |   0x28 |    2 | TargetPosY     | UInt16LE  |
  * |   0x2A |    2 | SourceMobIndex | UInt16LE  |
  * |   0x2C |    2 | GlobalSlot     | UInt16LE  |
- * |   0x2E |    1 | AttackType     | UInt8 (4) |
+ * |   0x2E |    1 | Motion         | UInt8     |
  * |   0x2F |    2 | (zeros)        | —         |
  * |   0x31 |    1 | SkillFlags     | UInt8 (0) |
  * |   0x32 |    2 | (zeros)        | —         |
@@ -269,6 +269,7 @@ export const buildBasicAttackPacket = (
   attackerPosition: MPosition,
   targetPosition: MPosition,
   targetIndex: number,
+  motion = 4,
 ): Buffer => {
   const w = new PacketWriter(PACKET_HEADER_SIZE + 60, security);
   w.writeHeader(OPCODE_SINGLE_ATTACK, clientId);
@@ -279,7 +280,7 @@ export const buildBasicAttackPacket = (
   w.writeUInt16(targetPosition.y);
   w.writeUInt16(clientId);
   w.writeUInt16(0);
-  w.writeUInt8(4);
+  w.writeUInt8(motion);
   w.skip(2);
   w.writeUInt8(0);
   w.skip(2);

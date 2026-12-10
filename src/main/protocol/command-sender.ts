@@ -80,11 +80,21 @@ const sumCodes = (dest: MPosition, codes: readonly DirectionCode[]): MPosition =
   return { x, y };
 };
 
+const GOLDEN_MOTION_PROFILES = new Set([
+  'golden-glory',
+  'golden-glory-lab',
+  'goldoffglory-oficial',
+]);
+
 export class ClientControl {
   private _clientId = 0;
   private _mobIndex = 0;
   private _selfName = '';
   private readonly throttle = new PacketThrottle();
+  private readonly rotateBasicAttackMotion = GOLDEN_MOTION_PROFILES.has(
+    process.env['WYDBOT_SERVER_PROFILE']?.trim() ?? '',
+  );
+  private basicAttackMotionIndex = 0;
 
   constructor(
     private readonly connection: ClientConnection,
@@ -110,6 +120,7 @@ export class ClientControl {
 
   public setMobIndex(index: number): void {
     this._mobIndex = index;
+    this.basicAttackMotionIndex = 0;
     sessionLogger.info(`Mob index set to ${index} (0x${index.toString(16)})`);
   }
 
@@ -289,15 +300,19 @@ export class ClientControl {
   ): void {
     // remap applied at the wire).
     if (skillId === 0) {
-      this.sendThrottled(
+      if (!this.throttle.shouldAllow(OPCODE_SINGLE_ATTACK)) return;
+      if (this.rotateBasicAttackMotion) {
+        this.basicAttackMotionIndex = (this.basicAttackMotionIndex + 1) % 3;
+      }
+      this.connection.send(
         buildBasicAttackPacket(
           this.security,
           clientId,
           attackerPosition,
           targetPosition,
           targetIndex,
+          4 + this.basicAttackMotionIndex,
         ),
-        OPCODE_SINGLE_ATTACK,
       );
       return;
     }
